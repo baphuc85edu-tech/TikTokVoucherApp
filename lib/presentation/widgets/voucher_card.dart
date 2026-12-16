@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher_string.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../data/models/voucher_model.dart';
 import '../providers/voucher_provider.dart';
 
@@ -103,10 +103,11 @@ class VoucherCard extends ConsumerWidget {
                     style: OutlinedButton.styleFrom(foregroundColor: Colors.black87, side: BorderSide(color: Colors.grey.shade400), padding: const EdgeInsets.symmetric(vertical: 10)),
                     onPressed: () async {
                       final url = voucher.affiliateUrl;
-                      if (await canLaunchUrlString(url)) {
-                        await launchUrlString(url, mode: LaunchMode.externalApplication);
+                      final uri = Uri.parse(url);
+                      if (await canLaunchUrl(uri)) {
+                        await launchUrl(uri, mode: LaunchMode.externalApplication);
                       } else {
-                        await launchUrlString('https://www.tiktok.com', mode: LaunchMode.externalApplication);
+                        await launchUrl(Uri.parse('https://www.tiktok.com'), mode: LaunchMode.externalApplication);
                       }
                     },
                     icon: const Icon(Icons.open_in_new, size: 16),
